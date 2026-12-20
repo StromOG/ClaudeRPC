@@ -1,0 +1,16 @@
+{
+  "name": "ClaudeRPC",
+  "version": "3.0.0",
+  "description": "Zero-daemon native Claude Code plugin for Discord Rich Presence with custom themes, live animations, and 16 Clawd pixel-art GIFs.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {},
+  "scripts": {
+    "test": "node --test test/plugin.test.js",
+    "mcp": "node ./bin/rpc-mcp.mjs",
+    "hook": "node ./bin/hook.mjs"
+  }
+}

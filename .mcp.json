@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ClaudeRPC": {
+      "command": "node",
+      "args": ["${CLAUDE_PLUGIN_ROOT}/bin/rpc-mcp.mjs"]
+    }
+  }
+}

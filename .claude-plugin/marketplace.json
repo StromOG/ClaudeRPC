@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "ClaudeRPC",
+  "owner": {
+    "name": "local",
+    "url": "https://github.com/rar-file/claude-rpc"
+  },
+  "metadata": {
+    "description": "Fully native zero-daemon Discord Rich Presence plugin for Claude Code & Claude Desktop with custom themes, live animations, and 12 new Clawd GIFs."
+  },
+  "plugins": [
+    {
+      "name": "ClaudeRPC",
+      "source": ".",
+      "description": "Native zero-daemon Discord Rich Presence inside Claude Code (Windows/macOS/Linux, zero npm deps, 7 themes, 10 text animations, 16 Clawd GIFs, 17 MCP tools, embedded dashboard).",
+      "category": "integrations"
+    }
+  ]
+}

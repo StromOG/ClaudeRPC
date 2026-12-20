@@ -1,0 +1,143 @@
+/* Claude Wrapped — full-screen, animated, Spotify-Wrapped-style story. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --ink: #1a1611; --paper: #f4ede0; --rust: #c2491e;
+  --tape: #f2d76e; --grass: #4a9462;
+}
+html, body { height: 100%; overflow: hidden; background: var(--ink); }
+body {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: var(--paper); -webkit-font-smoothing: antialiased;
+  user-select: none; -webkit-user-select: none;
+}
+.boot {
+  position: fixed; inset: 0; display: grid; place-items: center;
+  font-family: 'JetBrains Mono', monospace; color: var(--paper); opacity: 0.7;
+  letter-spacing: 1px;
+}
+.dots::after { content: ''; animation: dots 1.4s steps(4, end) infinite; }
+@keyframes dots { 0% { content: ''; } 25% { content: '.'; } 50% { content: '..'; } 75% { content: '...'; } }
+
+/* ── story shell ─────────────────────────────────────────────── */
+.story { position: fixed; inset: 0; overflow: hidden; }
+.bars {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 30;
+  display: flex; gap: 5px; padding: 14px 16px;
+}
+.bar { flex: 1; height: 3px; border-radius: 3px; background: rgba(255,255,255,0.28); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: rgba(255,255,255,0.95); }
+.bar.done > i { width: 100%; }
+.bar.active > i { animation: fill var(--dur, 5500ms) linear forwards; }
+.story.paused .bar.active > i { animation-play-state: paused; }
+@keyframes fill { to { width: 100%; } }
+
+.brandtag {
+  position: absolute; top: 26px; left: 0; right: 0; z-index: 25; text-align: center;
+  font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 3px;
+  text-transform: uppercase; opacity: 0.65; pointer-events: none;
+}
+
+/* nav tap zones */
+.tap { position: absolute; top: 0; bottom: 0; width: 35%; z-index: 20; cursor: pointer; }
+.tap.left { left: 0; } .tap.right { right: 0; width: 65%; }
+
+/* ── slides ──────────────────────────────────────────────────── */
+.slide {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; text-align: center;
+  padding: 64px 30px; gap: 14px;
+  opacity: 0; visibility: hidden; transition: opacity 0.45s ease;
+}
+.slide.active { opacity: 1; visibility: visible; }
+.slide.ink    { background: radial-gradient(125% 125% at 50% 0%, #2c241b 0%, #1a1611 55%, #0e0b07 100%); color: var(--paper); }
+.slide.rust   { background: linear-gradient(155deg, #d6551e 0%, #b03c14 58%, #8d2f11 100%); color: var(--paper); }
+.slide.gold   { background: linear-gradient(155deg, #f7e294 0%, #f0cd54 55%, #e3b133 100%); color: var(--ink); }
+.slide.grass  { background: linear-gradient(155deg, #59ab76 0%, #418456 58%, #316843 100%); color: var(--paper); }
+.slide.blurple{ background: linear-gradient(155deg, #717bff 0%, #5158d6 52%, #6b3f86 100%); color: var(--paper); }
+.slide.plum   { background: linear-gradient(155deg, #9c5085 0%, #6e3760 55%, #4b2643 100%); color: var(--paper); }
+.slide.paper  { background: linear-gradient(155deg, #f9f3e8 0%, #f1e7d6 55%, #e5d9c0 100%); color: var(--ink); }
+
+/* content sits above the watermark + glow */
+.slide > * { position: relative; z-index: 1; }
+
+/* soft floating glow blob behind everything */
+.slide::before {
+  content: ''; position: absolute; z-index: 0; width: 80vmin; height: 80vmin; border-radius: 50%;
+  left: 50%; top: 15%; transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255,255,255,0.17), transparent 72%);
+  pointer-events: none; filter: blur(10px); animation: float 9s ease-in-out infinite;
+}
+.slide.gold::before, .slide.paper::before { background: radial-gradient(closest-side, rgba(194,73,30,0.14), transparent 72%); }
+@keyframes float { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-45%, -57%) scale(1.15); } }
+
+/* giant faded background number / glyph */
+.wm {
+  position: absolute; inset: 0; z-index: 0; display: grid; place-items: center; pointer-events: none;
+  font-weight: 800; font-size: 46vmin; line-height: 1; letter-spacing: -6px;
+  opacity: 0.075; transform: rotate(-9deg); white-space: nowrap;
+}
+
+/* subtle dot grid texture */
+.slide::after {
+  content: ''; position: absolute; z-index: 0; inset: 0; pointer-events: none; opacity: 0.09;
+  background-image: radial-gradient(currentColor 1px, transparent 1.4px);
+  background-size: 26px 26px;
+}
+
+/* entrance — children with .anim blur + rise in, staggered */
+.slide .anim { opacity: 0; transform: translateY(30px) scale(0.97); filter: blur(7px); }
+.slide.active .anim { animation: rise 0.75s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i, 0) * 0.13s + 0.12s); }
+@keyframes rise { to { opacity: 1; transform: none; filter: blur(0); } }
+.slide.active .pop { animation: pop 0.65s cubic-bezier(.2,1.4,.4,1) forwards; animation-delay: calc(var(--i, 0) * 0.13s + 0.16s); }
+@keyframes pop { 0% { opacity: 0; transform: scale(0.55); } 100% { opacity: 1; transform: scale(1); } }
+
+.kicker { font-family: 'JetBrains Mono', monospace; font-size: clamp(13px, 3.6vw, 17px); letter-spacing: 1px; opacity: 0.85; max-width: 16ch; line-height: 1.5; }
+.huge   { font-weight: 800; font-size: clamp(64px, 22vw, 168px); line-height: 0.92; letter-spacing: -4px; }
+.big    { font-weight: 800; font-size: clamp(40px, 13vw, 104px); line-height: 0.98; letter-spacing: -2px; }
+.sub    { font-family: 'JetBrains Mono', monospace; font-size: clamp(13px, 3.6vw, 16px); opacity: 0.8; max-width: 26ch; line-height: 1.6; }
+.unit   { font-weight: 700; font-size: clamp(22px, 7vw, 44px); letter-spacing: -1px; }
+.tapebadge {
+  display: inline-block; background: var(--tape); color: var(--ink);
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; letter-spacing: 1px;
+  padding: 7px 14px; border: 2px solid var(--ink); transform: rotate(-2deg);
+  font-size: clamp(15px, 4.5vw, 22px); text-transform: uppercase;
+}
+.gif { width: clamp(96px, 28vw, 150px); image-rendering: auto; }
+
+/* model split bars */
+.msplit { width: min(86vw, 420px); display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+.msrow { display: flex; align-items: center; gap: 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+.msrow .lbl { width: 88px; text-align: right; opacity: 0.9; }
+.mstrack { flex: 1; height: 14px; background: rgba(0,0,0,0.18); border-radius: 8px; overflow: hidden; }
+.slide.gold .mstrack, .slide.paper .mstrack { background: rgba(0,0,0,0.12); }
+.msfill { display: block; height: 100%; width: 0; background: currentColor; border-radius: 8px;
+  transition: width 0.95s cubic-bezier(.2,.7,.2,1) 0.35s; }
+.slide.active .msfill { width: var(--w, 0%); }
+.msrow .pct { width: 44px; opacity: 0.85; }
+
+/* ── finale summary ──────────────────────────────────────────── */
+/* z-index lifts the card + action buttons ABOVE the full-screen .tap nav
+   zones (z-index 20) — otherwise the tap layer swallows every button click. */
+.summary { width: min(92vw, 460px); position: relative; z-index: 24; }
+.card {
+  background: var(--paper); color: var(--ink); border: 2px solid var(--ink);
+  box-shadow: 8px 9px 0 rgba(0,0,0,0.35); padding: 24px 24px 20px; text-align: left;
+}
+.card h2 { font-size: clamp(26px, 8vw, 36px); letter-spacing: -1.5px; margin-bottom: 2px; }
+.card .meta { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #5c5147; margin-bottom: 16px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.cellk { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: #5c5147; text-transform: uppercase; }
+.cellv { font-weight: 800; font-size: clamp(20px, 6vw, 26px); letter-spacing: -0.5px; line-height: 1.1; }
+.cellv.rust { color: var(--rust); } .cellv.grass { color: var(--grass); }
+.foot { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #8a7c6d; margin-top: 16px; border-top: 1px dashed #c9bca3; padding-top: 10px; }
+.actions { display: flex; gap: 10px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+.btn {
+  font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 13px;
+  padding: 11px 18px; border: 2px solid var(--paper); background: transparent; color: var(--paper);
+  cursor: pointer; letter-spacing: 0.5px; border-radius: 2px;
+}
+.btn.primary { background: var(--paper); color: var(--ink); }
+.btn:hover { transform: translateY(-1px); }
+
+.hint { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font-family: 'JetBrains Mono', monospace; font-size: 10px; opacity: 0.5; z-index: 25; pointer-events: none; }
+@media (max-width: 420px) { .grid { gap: 12px 14px; } }
