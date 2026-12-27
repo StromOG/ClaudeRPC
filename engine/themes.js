@@ -44,22 +44,22 @@ export const THEMES = {
         largeImageText: 'Permission needed',
       },
       idle: {
-        details: 'Idle in {project}',
+        details: '{animFrame} Idle in {project}',
         state:   '{modelPretty} · {todayHours} today',
         largeImageText: 'Idle · {modelPretty}',
         rotation: [
-          { details: 'This week · {weekHours}',            state: '{weekPromptsLabel} · {weekTokensFmt} tokens', requires: ['weekActiveMs'] },
-          { details: '{streakLabel}',                      state: '{daysSinceFirstLabel} · {allSessionsLabel}',  requires: ['streakIsMilestone'] },
-          { details: 'Hotspot · {topEditedFile}',          state: '{topEditedCountLabel} · {topEditedAgeLabel}', requires: ['topEditedCount'] },
-          { details: 'Model split',                        state: '{modelSplitLabel}',                           requires: ['modelSplitLabel'] },
-          { details: '{allHours} on Claude all-time',      state: '{allSessionsLabel} · {allMessagesFmt} prompts', requires: ['allSessions'] },
-          { details: 'Lifetime · {allTokensFmt} tokens',   state: '{allToolsFmt} tool calls · {allFilesFmt} files', requires: ['allTools'] },
-          { details: '{allFreshTokensFmt} fresh tokens',   state: '{allCachePctLabel}',                          requires: ['allCachePctLabel'] },
-          { details: 'Code churn · {linesAddedFmt} added', state: '{linesNetFmt} net · {topLanguage}',             requires: ['topLanguage'] },
-          { details: 'Cost · {todayCostFmt} today',        state: '{allCostFmt} all-time',                         requires: ['allCost'] },
-          { details: 'Usage · {usageWeeklyPct}% weekly',   state: '{weekUsageBar} · {usageStateLabel}',          requires: ['usageWeeklyPct'] },
-          { details: 'Daily goal · {goalBar}',             state: '{goalLabel}',                                 requires: ['goalLabel'] },
-          { details: 'Budget · {budgetBar}',               state: '{budgetLabel}',                               requires: ['budgetLabel'] },
+          { details: '{animFrame} This week · {weekHours}',            state: '{weekPromptsLabel} · {weekTokensFmt} tokens', requires: ['weekActiveMs'] },
+          { details: '{animFrame} {streakLabel}',                      state: '{daysSinceFirstLabel} · {allSessionsLabel}',  requires: ['streakIsMilestone'] },
+          { details: '{animFrame} Hotspot · {topEditedFile}',          state: '{topEditedCountLabel} · {topEditedAgeLabel}', requires: ['topEditedCount'] },
+          { details: '{animFrame} Model split',                        state: '{modelSplitLabel}',                           requires: ['modelSplitLabel'] },
+          { details: '{animFrame} {allHours} on Claude all-time',      state: '{allSessionsLabel} · {allMessagesFmt} prompts', requires: ['allSessions'] },
+          { details: '{animFrame} Lifetime · {allTokensFmt} tokens',   state: '{allToolsFmt} tool calls · {allFilesFmt} files', requires: ['allTools'] },
+          { details: '{animFrame} {allFreshTokensFmt} fresh tokens',   state: '{allCachePctLabel}',                          requires: ['allCachePctLabel'] },
+          { details: '{animFrame} Code churn · {linesAddedFmt} added', state: '{linesNetFmt} net · {topLanguage}',             requires: ['topLanguage'] },
+          { details: '{animFrame} Cost · {todayCostFmt} today',        state: '{allCostFmt} all-time',                         requires: ['allCost'] },
+          { details: '{animFrame} Usage · {usageWeeklyPct}% weekly',   state: '{weekUsageBar} · {usageStateLabel}',          requires: ['usageWeeklyPct'] },
+          { details: '{animFrame} Daily goal · {goalBar}',             state: '{goalLabel}',                                 requires: ['goalLabel'] },
+          { details: '{animFrame} Budget · {budgetBar}',               state: '{budgetLabel}',                               requires: ['budgetLabel'] },
         ],
       },
     },
@@ -295,7 +295,11 @@ export const THEMES = {
 export function resolveThemeByStatus(config = {}) {
   const name = config.theme || 'default';
   const theme = THEMES[name] || THEMES.default;
-  const userByStatus = config.presence?.byStatus;
-  if (config.themeOverride === true || !userByStatus) return theme.byStatus;
-  return { ...theme.byStatus, ...userByStatus };
+  // Honor the active theme's animated templates by default so live {animFrame},
+  // sub-status labels, and progress bars work even over legacy claude-rpc configs.
+  // Opt back into raw config.presence.byStatus with `useLegacyTemplates: true`.
+  if (config.useLegacyTemplates === true && config.presence?.byStatus) {
+    return { ...theme.byStatus, ...config.presence.byStatus };
+  }
+  return theme.byStatus;
 }

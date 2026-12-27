@@ -59,7 +59,9 @@ test('text animations, progress bars, and asset URL resolution', () => {
   assert.equal(resolveAssetUrl('https://example.com/a.gif', {}, 'working'), 'https://example.com/a.gif');
   assert.equal(resolveAssetUrl('my_asset_key', {}, 'working'), 'my_asset_key');
   assert.equal(resolveAssetUrl('clawd-shipped.gif', { assetsBaseUrl: 'https://cdn.example.com/anim/' }, 'shipped'), 'https://cdn.example.com/anim/clawd-shipped.gif');
-  assert.match(resolveAssetUrl('clawd-shipped.gif', {}, 'shipped'), /^https:\/\/cdn\.qualit\.ly\//);
+  assert.match(resolveAssetUrl('clawd-shipped.gif', {}, 'shipped'), /^https:\/\/raw\.githubusercontent\.com\/StromOG\/ClaudeRPC\/main\/assets\/animations\/clawd-shipped\.gif$/);
+  assert.ok(existsSync(join(ROOT, 'bin', 'launcher.mjs')));
+  assert.ok(existsSync(join(ROOT, 'scripts', 'setup-desktop.mjs')));
 
   const extended = {
     ...DEFAULT_CONFIG,
@@ -83,6 +85,11 @@ test('all 7 themes have required status templates', () => {
     const resolved = resolveThemeByStatus({ theme: name, themeOverride: true });
     assert.ok(resolved.working.details);
   }
+  // Legacy presence.byStatus is ignored by default so animations stay active
+  const animated = resolveThemeByStatus({ theme: 'default', presence: { byStatus: { working: { details: 'Legacy static' } } } });
+  assert.ok(animated.working.details.includes('{animFrame}'));
+  const legacy = resolveThemeByStatus({ theme: 'default', useLegacyTemplates: true, presence: { byStatus: { working: { details: 'Legacy static' } } } });
+  assert.equal(legacy.working.details, 'Legacy static');
 });
 
 test('leader election enforces single active leader and clean failover', () => {

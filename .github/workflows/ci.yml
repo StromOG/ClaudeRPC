@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node-version: [18, 20, 22]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+
+      - name: Run unit and MCP lifecycle tests
+        run: npm test
+
+      - name: Verify zero runtime dependencies and valid manifests
+        run: |
+          node -e "
+            const fs = require('fs');
+            for (const f of ['.claude-plugin/plugin.json','.claude-plugin/marketplace.json','.mcp.json','hooks/hooks.json','package.json']) {
+              JSON.parse(fs.readFileSync(f, 'utf8'));
+            }
+            const pkg = JSON.parse(fs.readFileSync('package.json', 'utf8'));
+            if (Object.keys(pkg.dependencies || {}).length) throw new Error('Runtime dependencies must stay empty');
+            console.log('All manifests valid, zero runtime dependencies');
+          "

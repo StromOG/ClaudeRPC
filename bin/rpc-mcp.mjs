@@ -210,6 +210,9 @@ function resolvePresence() {
   // clean idle card while Claude remains open — closing Claude runs shutdown()
   // and clears Discord presence immediately. Opt out via CLAUDE_RPC_SHOW_IDLE=0.
   if (state.status === 'stale' && process.env.CLAUDE_RPC_SHOW_IDLE !== '0' && state._privacy?.visibility !== 'hidden') {
+    const newestLive = (liveSessions || [])
+      .filter((s) => s && s.cwd)
+      .sort((a, b) => (b.mtime || 0) - (a.mtime || 0))[0];
     const recent = listSessionStates()
       .filter((s) => s && (s.cwd || s.model))
       .sort((a, b) => (b.lastActivity || 0) - (a.lastActivity || 0))[0];
@@ -217,11 +220,17 @@ function resolvePresence() {
       ...state,
       status: 'idle',
       claudeClosed: false,
-      cwd: state.cwd || recent?.cwd || 'Claude Code',
+      cwd: newestLive?.cwd || state.cwd || recent?.cwd || 'Claude Code',
       model: (state.model && state.model !== 'claude') ? state.model : (recent?.model || 'claude'),
       sessionStart: state.sessionStart || PROCESS_STARTED_AT,
       _idleFallback: true,
     };
+    if (newestLive?.path) {
+      const t = readSessionTokens(newestLive.path);
+      if (t) state.tokens = t;
+      const liveModel = readSessionModel(newestLive.path);
+      if (liveModel) state.model = liveModel;
+    }
   }
   return state;
 }
@@ -279,9 +288,10 @@ function buildActivity(state) {
   const largeTextTpl = frame.largeImageText || statusLIT || p.largeImageText;
   if (largeTextTpl) activity.largeImageText = fillTemplate(largeTextTpl, vars).slice(0, 128);
 
-  const smallKey = p.smallImageKey ? fillTemplate(p.smallImageKey, vars) : vars.statusIcon;
-  if (smallKey && smallKey !== 'stale') {
-    activity.smallImageKey = smallKey;
+  const rawSmallKey = p.smallImageKey ? fillTemplate(p.smallImageKey, vars) : '';
+  const smallIsUrl = /^(https?:\/\/|mp:)/i.test(rawSmallKey);
+  if (rawSmallKey && rawSmallKey !== 'stale' && (smallIsUrl || config.useSmallImageAssets === true)) {
+    activity.smallImageKey = rawSmallKey;
     activity.smallImageText = fillTemplate(p.smallImageText || '{statusVerbose}', vars).slice(0, 128);
   }
 
@@ -682,7 +692,9 @@ const TOOLS = {
         pausedUntil: paused ? new Date(paused).toISOString() : null,
         theme: config.theme || 'default',
         animationStyle: config.animationStyle || 'sparkle',
+        animTick,
         assetsBaseUrl: config.assetsBaseUrl || null,
+        largeImageKey: card?.largeImageKey || null,
         liveSessionCount: state._liveCount ?? liveSessions.length,
         status: state.status,
         subStatus: state.subStatus || null,
