@@ -76,10 +76,13 @@
     $('pv-app').textContent = cfg.appName || 'Claude Code';
     $('pv-details').textContent = fill(b.details) || '—';
     $('pv-state').textContent = fill(b.state);
-    const url = (cfg.statusAssets || {})[status] || (cfg.presence || {}).largeImageKey || '';
+    const rawUrl = (cfg.statusAssets || {})[status] || (cfg.presence || {}).largeImageKey || '';
+    const url = rawUrl && !/^(https?:\/\/|\/)/i.test(rawUrl) && /\.gif$/i.test(rawUrl)
+      ? '/assets/animations/' + rawUrl.split('/').pop()
+      : rawUrl;
     const av = $('pv-avatar');
     av.textContent = '';
-    if (/^https?:\/\//i.test(url)) av.appendChild(el('img', { src: url, alt: '' }));
+    if (/^(https?:\/\/|\/assets\/)/i.test(url)) av.appendChild(el('img', { src: url, alt: '' }));
   }
 
   // ── Card section ───────────────────────────────────────────────────────

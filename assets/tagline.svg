@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 44" width="960" height="44" role="img" aria-label="Live status, 16 Clawd GIFs, Auto-update, Web dashboard">
+  <defs>
+    <style>
+      .t { font-family: ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; letter-spacing: 0.45px; }
+      .d1 { animation: p 3.2s ease-in-out 0.0s infinite; }
+      .d2 { animation: p 3.2s ease-in-out 0.8s infinite; }
+      .d3 { animation: p 3.2s ease-in-out 1.6s infinite; }
+      .d4 { animation: p 3.2s ease-in-out 2.4s infinite; }
+      @keyframes p { 0%,100% { opacity: 0.42; } 50% { opacity: 1; } }
+    </style>
+  </defs>
+  <g transform="translate(480, 22)">
+    <g transform="translate(-312, 0)">
+      <circle class="d1" cx="-54" cy="-0.5" r="3.8" fill="#4ade80"/>
+      <text class="t" x="6" y="4" fill="#4ade80" text-anchor="middle">LIVE STATUS</text>
+    </g>
+    <text class="t" x="-208" y="4" fill="#2e333e" text-anchor="middle">|</text>
+    <g transform="translate(-104, 0)">
+      <circle class="d2" cx="-62" cy="-0.5" r="3.8" fill="#de886d"/>
+      <text class="t" x="6" y="4" fill="#de886d" text-anchor="middle">16 CLAWD GIFS</text>
+    </g>
+    <text class="t" x="0" y="4" fill="#2e333e" text-anchor="middle">|</text>
+    <g transform="translate(104, 0)">
+      <circle class="d3" cx="-54" cy="-0.5" r="3.8" fill="#38bdf8"/>
+      <text class="t" x="6" y="4" fill="#38bdf8" text-anchor="middle">AUTO-UPDATE</text>
+    </g>
+    <text class="t" x="208" y="4" fill="#2e333e" text-anchor="middle">|</text>
+    <g transform="translate(312, 0)">
+      <circle class="d4" cx="-62" cy="-0.5" r="3.8" fill="#c084fc"/>
+      <text class="t" x="6" y="4" fill="#c084fc" text-anchor="middle">WEB DASHBOARD</text>
+    </g>
+  </g>
+</svg>

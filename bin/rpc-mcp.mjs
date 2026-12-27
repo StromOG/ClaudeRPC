@@ -205,6 +205,9 @@ function resolvePresence() {
   }
 
   state = applyPrivacy(state, config);
+  if (state.status === 'idle' && state.sessionStart && Date.now() - state.sessionStart > 24 * 3_600_000) {
+    state.sessionStart = PROCESS_STARTED_AT;
+  }
   state._animTick = animTick;
   // This process ONLY runs while Claude (Code or Desktop) is open. When the
   // last session ended or went quiet (>staleSessionMin), keep displaying a
@@ -223,7 +226,7 @@ function resolvePresence() {
       claudeClosed: false,
       cwd: newestLive?.cwd || state.cwd || recent?.cwd || 'Claude Code',
       model: (state.model && state.model !== 'claude') ? state.model : (recent?.model || 'claude'),
-      sessionStart: state.sessionStart || PROCESS_STARTED_AT,
+      sessionStart: (state.sessionStart && Date.now() - state.sessionStart < 24 * 3_600_000) ? state.sessionStart : PROCESS_STARTED_AT,
       _idleFallback: true,
     };
     if (newestLive?.path) {
@@ -273,7 +276,7 @@ function buildActivity(state) {
     }
   }
 
-  const intervalMs = Math.max(5000, config.rotationIntervalMs || 12000);
+  const intervalMs = Math.max(8000, config.rotationIntervalMs || 22000);
   const frame = selectFrame(rawFrames, vars, state.status, rotationCursor, intervalMs, framePasses, Date.now());
 
   const activity = {};
@@ -1121,9 +1124,9 @@ function bootEngine() {
   }
   trackTimer(setInterval(leaderTick, 1500));
 
-  // Animation + rotation + presence tick synced to Discord's 4-per-20s safe
-  // budget (default 5000ms) so animations advance smoothly with zero drops.
-  const tickMs = Math.max(4000, config.updateIntervalMs || 5000);
+  // Animation + rotation + presence tick (default 8000ms) for smooth, calm
+  // updates well under Discord's 4-per-20s SET_ACTIVITY ceiling.
+  const tickMs = Math.max(4000, config.updateIntervalMs || 8000);
   trackTimer(setInterval(() => {
     animTick = (animTick + 1) % 10000;
     pushPresence();

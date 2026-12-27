@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Claude · Settings</title>
+<title>ClaudeRPC · Settings</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
@@ -15,8 +15,21 @@
 
   <header class="topbar">
     <div class="brand">
-      <span class="mark">◆</span>
-      <span>Settings</span>
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 12 10" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="1" width="8" height="5.5" fill="#de886d"/>
+          <rect x="3" y="1" width="6" height="1" fill="#efa992"/>
+          <rect x="0.5" y="2.8" width="1.5" height="1.8" fill="#de886d"/>
+          <rect x="10" y="2.8" width="1.5" height="1.8" fill="#de886d"/>
+          <rect x="3.5" y="2.8" width="1" height="1.8" fill="#0b0c0e"/>
+          <rect x="7.5" y="2.8" width="1" height="1.8" fill="#0b0c0e"/>
+          <rect x="2.5" y="6.5" width="1" height="2" fill="#de886d"/>
+          <rect x="4.5" y="6.5" width="1" height="2" fill="#de886d"/>
+          <rect x="6.5" y="6.5" width="1" height="2" fill="#de886d"/>
+          <rect x="8.5" y="6.5" width="1" height="2" fill="#de886d"/>
+        </svg>
+      </span>
+      <span>Claude<span class="accent">RPC</span></span>
     </div>
     <div class="top-right">
       <a class="wrapped-link" href="/">← Stats</a>
@@ -25,11 +38,11 @@
 
   <div class="set-error" id="load-error" hidden></div>
 
-  <!-- ── Daemon ──────────────────────────────────────── -->
+  <!-- ── Plugin Engine ───────────────────────────────── -->
   <section class="set-card" aria-labelledby="h-daemon">
     <div class="set-head">
-      <h2 id="h-daemon">Daemon</h2>
-      <span class="set-hint">The background process that updates your Discord card.</span>
+      <h2 id="h-daemon">Plugin Engine</h2>
+      <span class="set-hint">Runs natively inside Claude. Stops automatically when Claude closes.</span>
     </div>
     <div class="daemon-row">
       <span class="dot" id="daemon-dot"></span>

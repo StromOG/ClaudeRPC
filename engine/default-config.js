@@ -30,8 +30,8 @@ export const DEFAULT_CONFIG = {
     haiku:   "clawd-haiku.gif",
     default: "clawd-working-typing.gif",
   },
-  updateIntervalMs: 5000,
-  rotationIntervalMs: 10000,
+  updateIntervalMs: 8000,
+  rotationIntervalMs: 22000,
   // Self-heal: the SessionStart hook (re)starts the daemon whenever it isn't
   // already running, so presence is assured whenever you use Claude Code —
   // surviving reboots, crashes, OS sleep, and a login-autostart entry (Run key
@@ -47,7 +47,7 @@ export const DEFAULT_CONFIG = {
   // than this — the first change after a quiet gap goes out at once, the rest
   // collapse to the latest and flush when the gap expires. 4s stays safely
   // under the limit; lower values risk Discord throttling the card.
-  minActivityGapMs: 4000,
+  minActivityGapMs: 6000,
   // Hard sliding-window cap on Discord writes, on top of minActivityGapMs. The
   // gap alone only spaces *consecutive* writes — with a 4s gap a 20s window can
   // still catch 6 writes (floor(20000/4000)+1) once several triggers (the

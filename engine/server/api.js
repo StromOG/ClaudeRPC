@@ -3,13 +3,12 @@
 // from the routing layer.
 
 import { basename } from 'node:path';
-import { readActiveState } from '../state.js';
-import { buildVars, fillTemplate, applyIdle, applyShipped, applyTrigger, framePasses, humanModel } from '../format.js';
-import { pickFrames, resolveLargeImageKey } from '../presence.js';
-import { readAggregate, findLiveSessions, dayKey } from '../scanner.js';
-// The shared loader: a bad config falls back to defaults instead of blanking
-// the dashboard with `{}`.
+import { readActiveState, listSessionStates } from '../state.js';
+import { buildVars, fillTemplate, applyIdle, applyShipped, applyError, applyTrigger, framePasses, humanModel } from '../format.js';
+import { readAggregate, findLiveSessions, readSessionTokens, readSessionModel, dayKey } from '../scanner.js';
 import { loadConfig } from '../config.js';
+import { resolveThemeByStatus } from '../themes.js';
+import { statusAssetKeyFor } from '../animations.js';
 
 export function rangeToDays(range) {
   if (range === 'all') return Infinity;
@@ -118,13 +117,28 @@ export function windowedAggregate(agg, range) {
 // templated and truncated the same way. `passes` mirrors selectFrame's
 // `requires` filter, including its fallback to the base frame when nothing
 // passes.
-export function presenceFrames(p, state, vars) {
+function toLocalPreviewAsset(key) {
+  if (!key) return null;
+  const s = String(key).trim();
+  if (!s) return null;
+  if (/\.gif$/i.test(s) && !/^https?:\/\//i.test(s)) return `/assets/animations/${basename(s)}`;
+  const rawMatch = s.match(/\/assets\/animations\/([a-z0-9_-]+\.gif)$/i);
+  if (rawMatch) return `/assets/animations/${rawMatch[1]}`;
+  return s;
+}
+
+export function presenceFrames(config, state, vars) {
+  const byStatus = resolveThemeByStatus(config);
+  const sb = byStatus?.[state.status] || byStatus?.working;
   const raw = state.status === 'trigger' && state._triggerFrame
     ? [state._triggerFrame]
-    : pickFrames(p, state.status).frames;
+    : sb
+      ? [{ details: sb.details, state: sb.state, largeImageKey: sb.largeImageKey || null }, ...(Array.isArray(sb.rotation) ? sb.rotation : [])]
+      : [{ details: '{animFrame} Working in {project}', state: '{modelPretty}' }];
   const frames = raw.map((f) => ({
     details: f.details ? fillTemplate(f.details, vars).slice(0, 128) : '',
     state: f.state ? fillTemplate(f.state, vars).slice(0, 128) : '',
+    largeImage: f.largeImageKey ? toLocalPreviewAsset(f.largeImageKey) : null,
     passes: framePasses(f, vars),
     requires: f.requires || null,
   }));
@@ -132,28 +146,43 @@ export function presenceFrames(p, state, vars) {
   return frames;
 }
 
-// Live snapshot: current state + lifetime aggregate + the Discord preview
-// (frames + large image). Used by GET /api/state; the SSE 'state' event tells
-// the client to refetch.
 export function snapshot() {
   const config = loadConfig();
   const live = findLiveSessions({ thresholdMs: 90_000 });
   let state = readActiveState();
   state.liveSessions = live;
-  // Same overlay chain as daemon.js resolvePresence (idle/stale, then the
-  // shipped and custom-trigger frames), so the status shown here is the one
-  // the card is rendering.
+  state.claudeProcessAlive = true;
   state = applyIdle(state, config);
   state = applyShipped(state, config);
+  state = applyError(state, config);
   state = applyTrigger(state, config);
+  if (state.status === 'stale') {
+    const newestLive = live.filter((s) => s && s.cwd).sort((a, b) => (b.mtime || 0) - (a.mtime || 0))[0];
+    const recent = listSessionStates().filter((s) => s && (s.cwd || s.model)).sort((a, b) => (b.lastActivity || 0) - (a.lastActivity || 0))[0];
+    state = {
+      ...state,
+      status: 'idle',
+      claudeClosed: false,
+      cwd: newestLive?.cwd || state.cwd || recent?.cwd || 'Claude Code',
+      model: (state.model && state.model !== 'claude') ? state.model : (recent?.model || 'claude'),
+      sessionStart: (state.sessionStart && Date.now() - state.sessionStart < 24 * 3_600_000) ? state.sessionStart : Date.now(),
+    };
+    if (newestLive?.path) {
+      const t = readSessionTokens(newestLive.path);
+      if (t) state.tokens = t;
+      const m = readSessionModel(newestLive.path);
+      if (m) state.model = m;
+    }
+  }
+  const freshStart = (state.sessionStart && Date.now() - state.sessionStart < 24 * 3_600_000) ? state.sessionStart : Date.now();
+  state.sessionStart = freshStart;
+  state._animTick = Math.floor(Date.now() / 8000);
   const aggregate = readAggregate() || {};
   const vars = buildVars(state, config, aggregate);
-  const p = config.presence || {};
-  const frames = presenceFrames(p, state, vars);
-  // The card's large image, same precedence as the daemon (statusAssets[status]
-  // > modelAssets[tier] > presence.largeImageKey), filled the same way.
-  const largeKeyTpl = resolveLargeImageKey(config, p, state.status, state.model);
-  const largeImage = largeKeyTpl ? fillTemplate(largeKeyTpl, vars) : null;
+  const frames = presenceFrames(config, state, vars);
+  const activeFrame = frames.find((f) => f.passes) || frames[0];
+  const resolvedGif = activeFrame?.largeImage || toLocalPreviewAsset(statusAssetKeyFor(config, state.status, state.subStatus, state.model)) || '/assets/animations/clawd-coffee.gif';
+  const largeImage = resolvedGif;
   return {
     now: Date.now(),
     state,

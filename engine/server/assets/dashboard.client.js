@@ -328,6 +328,15 @@
       $('frame-state-2').textContent = f.state || '—';
       $('frame-num').textContent = 'Frame ' + (allIdx + 1) + '/' + allFrames.length;
       $('frame-no').textContent = 'Frame ' + (allIdx + 1) + ' of ' + allFrames.length;
+      if (f.largeImage && f.largeImage !== avatarSrc) {
+        avatarSrc = f.largeImage;
+        const box = $('live-avatar');
+        box.textContent = '';
+        const img = document.createElement('img');
+        img.src = f.largeImage;
+        img.alt = '';
+        box.appendChild(img);
+      }
     }
     $('frames-live').textContent = live.length;
     $('frames-total').textContent = allFrames.length;
@@ -656,8 +665,8 @@
     if (liveData?.state?.sessionStart) $('elapsed').textContent = elapsedStr(liveData.state.sessionStart);
   }, 1000);
 
-  // Rotation cycle
-  setInterval(() => { currentLiveIdx++; renderRotation(); }, 4000);
+  // Smooth, readable rotation cycle (12s per frame instead of frantic 4s switching)
+  setInterval(() => { currentLiveIdx++; renderRotation(); }, 12000);
 
   // ── Chart hover tooltips ────────────────────────────────────────────────
   // Native SVG charts, no library. preserveAspectRatio="none" means the

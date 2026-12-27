@@ -4,19 +4,23 @@
 
 <br /><br />
 
-<p>
-  <a href="https://github.com/StromOG/ClaudeRPC/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/StromOG/ClaudeRPC/ci.yml?branch=main&style=flat-square&label=build&color=4ade80" alt="CI" /></a>&nbsp;
-  <a href="https://github.com/StromOG/ClaudeRPC/releases/tag/v3.3.0"><img src="https://img.shields.io/badge/release-v3.3.0-de886d?style=flat-square" alt="v3.3.0" /></a>&nbsp;
-  <img src="https://img.shields.io/badge/node-%3E%3D18-22c55e?style=flat-square" alt="Node 18+" />&nbsp;
-  <img src="https://img.shields.io/badge/deps-0-38bdf8?style=flat-square" alt="Zero Dependencies" />&nbsp;
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-52525b?style=flat-square" alt="MIT" /></a>
+<p align="center">
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/LICENSE-MIT-e11d48?style=for-the-badge&labelColor=3f3f46" alt="License MIT" /></a>
+  <img src="https://img.shields.io/badge/RUNTIME-NODE_18+-0f172a?style=for-the-badge&logo=nodedotjs&logoColor=4ade80&labelColor=3f3f46" alt="Node 18+" />
+  <img src="https://img.shields.io/badge/DEPS-ZERO-0f172a?style=for-the-badge&logo=npm&logoColor=38bdf8&labelColor=3f3f46" alt="Zero Dependencies" />
+  <a href="https://github.com/StromOG/ClaudeRPC/releases/tag/v3.4.0"><img src="https://img.shields.io/badge/RELEASE-V3.4.0-de886d?style=for-the-badge&labelColor=3f3f46" alt="Release v3.4.0" /></a>
+  <img src="https://img.shields.io/badge/GIFS-16_CLAWD-7c3aed?style=for-the-badge&labelColor=3f3f46" alt="16 Clawd GIFs" />
+  <a href="https://github.com/StromOG/ClaudeRPC/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/StromOG/ClaudeRPC/ci.yml?branch=main&style=for-the-badge&label=BUILD&labelColor=3f3f46&color=16a34a" alt="CI" /></a>
 </p>
+
+<img src="./assets/tagline.svg" alt="Live status · 16 Clawd GIFs · Auto-update · Web dashboard" width="100%" />
 
 <br />
 
 <p>
   <a href="#setup">Setup</a>&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
   <a href="#animations">Animations</a>&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+  <a href="#web-dashboard">Web UI</a>&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
   <a href="#auto-update">Auto-Update</a>&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
   <a href="#themes">Themes</a>&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
   <a href="#commands">Commands</a>&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
@@ -25,9 +29,9 @@
 
 </div>
 
-<br /><br />
+<br />
 
----
+<img src="./assets/divider.svg" alt="" width="100%" />
 
 <br />
 
@@ -73,7 +77,7 @@ Requires **Node.js 18+** and **Discord desktop**.
 
 <br /><br />
 
----
+<img src="./assets/divider.svg" alt="" width="100%" />
 
 <br />
 
@@ -229,7 +233,44 @@ All **16 pixel-art Clawd GIFs** are optimized (`512×512`, uniform frame timing,
 
 <br /><br />
 
----
+<img src="./assets/divider.svg" alt="" width="100%" />
+
+<br />
+
+## Web Dashboard
+
+Start the built-in dark dashboard anytime inside Claude — it runs locally and stops automatically when Claude closes:
+
+```text
+/ClaudeRPC:dashboard
+```
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <br />
+      <b><code>/</code> · Stats</b><br /><br />
+      <sub>Live Discord card preview, activity chart, 90-day heatmap, cost by model, language split, code churn, token breakdown, and clickable project/tool/file leaderboards.</sub>
+      <br /><br />
+    </td>
+    <td width="33%" valign="top">
+      <br />
+      <b><code>/settings</code> · Config</b><br /><br />
+      <sub>Live card editor for all 7 statuses (including <code>error</code>), custom buttons, timing, desktop notifications, plugin engine logs, and per-project privacy controls.</sub>
+      <br /><br />
+    </td>
+    <td width="33%" valign="top">
+      <br />
+      <b><code>/wrapped</code> · Recap</b><br /><br />
+      <sub>Animated full-screen year-in-review story built from your local transcripts. Export raw JSON or CSV anytime from the footer.</sub>
+      <br /><br />
+    </td>
+  </tr>
+</table>
+
+<br /><br />
+
+<img src="./assets/divider.svg" alt="" width="100%" />
 
 <br />
 
@@ -270,7 +311,7 @@ ClaudeRPC keeps itself up to date silently without breaking your active session 
 
 <br /><br />
 
----
+<img src="./assets/divider.svg" alt="" width="100%" />
 
 <br />
 
@@ -288,7 +329,7 @@ ClaudeRPC keeps itself up to date silently without breaking your active session 
 
 <br /><br />
 
----
+<img src="./assets/divider.svg" alt="" width="100%" />
 
 <br />
 
@@ -325,7 +366,7 @@ ClaudeRPC keeps itself up to date silently without breaking your active session 
 
 <br /><br />
 
----
+<img src="./assets/divider.svg" alt="" width="100%" />
 
 <br />
 
@@ -347,8 +388,8 @@ Config lives outside the plugin folder so updates never wipe it:
   "theme": "default",
   "animationStyle": "sparkle",
   "gifShowcase": true,
-  "updateIntervalMs": 5000,
-  "rotationIntervalMs": 10000,
+  "updateIntervalMs": 8000,
+  "rotationIntervalMs": 22000,
   "autoUpdate": true,
   "update": { "auto": true, "checkIntervalHours": 6 },
   "goals": { "dailyHours": 4, "dailyPrompts": 40, "weeklyHours": 20 },
@@ -365,7 +406,7 @@ Config lives outside the plugin folder so updates never wipe it:
 
 <br /><br />
 
----
+<img src="./assets/divider.svg" alt="" width="100%" />
 
 <br />
 
@@ -401,7 +442,7 @@ npm test</pre>
 
 <br /><br />
 
----
+<img src="./assets/divider.svg" alt="" width="100%" />
 
 <br />
 

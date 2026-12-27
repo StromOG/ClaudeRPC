@@ -14,11 +14,18 @@
 
 import { createServer } from 'node:http';
 import { exec } from 'node:child_process';
+import { readFileSync, existsSync } from 'node:fs';
+import { basename, join, dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ROUTES, JSON_HEADERS } from './routes.js';
 import { projectDrilldown, dayDetail } from './api.js';
 import { watchSources, addClient, removeClient } from './sse.js';
 import { buildHtml, buildWrappedHtml, buildSettingsHtml } from './page.js';
 import { writeAllowed } from './settings.js';
+
+const __srvDir = dirname(fileURLToPath(import.meta.url));
+const ANIMATIONS_DIR = resolve(__srvDir, '..', '..', 'assets', 'animations');
+const BANNER_SVG_PATH = resolve(__srvDir, '..', '..', 'assets', 'banner.svg');
 
 const PORT = Number(process.env.CLAUDE_RPC_PORT) || 47474;
 
@@ -84,6 +91,26 @@ function dispatch(req, res) {
     const result = lookup(id);
     res.writeHead(result ? 200 : 404, JSON_HEADERS);
     res.end(JSON.stringify(result || { error: 'not found' }));
+    return;
+  }
+
+  // Local animated Clawd GIFs & banner so previews never break offline
+  if (req.method === 'GET' && path === '/assets/banner.svg' && existsSync(BANNER_SVG_PATH)) {
+    res.writeHead(200, { 'content-type': 'image/svg+xml; charset=utf-8', 'cache-control': 'max-age=300' });
+    res.end(readFileSync(BANNER_SVG_PATH));
+    return;
+  }
+  if (req.method === 'GET' && path.startsWith('/assets/animations/')) {
+    const file = basename(safeDecode(path.slice('/assets/animations/'.length)) || '');
+    if (/^[a-z0-9_-]+\.gif$/i.test(file)) {
+      const full = join(ANIMATIONS_DIR, file);
+      if (existsSync(full)) {
+        res.writeHead(200, { 'content-type': 'image/gif', 'cache-control': 'max-age=3600' });
+        res.end(readFileSync(full));
+        return;
+      }
+    }
+    res.writeHead(404).end('not found');
     return;
   }
 
