@@ -90,6 +90,11 @@ test('all 7 themes have required status templates', () => {
   assert.ok(animated.working.details.includes('{animFrame}'));
   const legacy = resolveThemeByStatus({ theme: 'default', useLegacyTemplates: true, presence: { byStatus: { working: { details: 'Legacy static' } } } });
   assert.equal(legacy.working.details, 'Legacy static');
+  // Smooth idle GIF showcase rotates distinct Clawd animations across frames
+  assert.equal(THEMES.default.byStatus.idle.largeImageKey, 'clawd-coffee.gif');
+  assert.ok(THEMES.default.byStatus.idle.rotation.every((r) => typeof r.largeImageKey === 'string' && r.largeImageKey.endsWith('.gif')));
+  assert.equal(DEFAULT_CONFIG.updateIntervalMs, 5000);
+  assert.equal(DEFAULT_CONFIG.gifShowcase, true);
 });
 
 test('leader election enforces single active leader and clean failover', () => {

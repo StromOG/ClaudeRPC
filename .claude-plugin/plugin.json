@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "ClaudeRPC",
   "displayName": "ClaudeRPC",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Zero-daemon native Discord Rich Presence for Claude Code. Runs completely inside Claude Code via MCP + lifecycle hooks (Windows, macOS, Linux). Includes 7 customizable themes, 10 live in-card text animations, 16 Clawd pixel-art GIF animations (12 brand new), multi-session leader election, stats/recap MCP tools, and an on-demand embedded web dashboard.",
   "author": { "name": "rar-file (native plugin conversion)" },
   "homepage": "https://github.com/rar-file/claude-rpc#readme",

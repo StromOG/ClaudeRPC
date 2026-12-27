@@ -1,6 +1,6 @@
 {
   "name": "ClaudeRPC",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "Zero-daemon native Claude Code plugin for Discord Rich Presence with custom themes, live animations, and 16 Clawd pixel-art GIFs.",
   "type": "module",
   "license": "MIT",

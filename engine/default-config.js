@@ -16,6 +16,7 @@ export const DEFAULT_CONFIG = {
   themeOverride: true,
   useLegacyTemplates: false,
   animationStyle: "sparkle",
+  gifShowcase: true,
   assetsBaseUrl: "https://raw.githubusercontent.com/StromOG/ClaudeRPC/main/assets/animations",
   useSmallImageAssets: false,
   showProgressBars: true,
@@ -29,8 +30,8 @@ export const DEFAULT_CONFIG = {
     haiku:   "clawd-haiku.gif",
     default: "clawd-working-typing.gif",
   },
-  updateIntervalMs: 4000,
-  rotationIntervalMs: 12000,
+  updateIntervalMs: 5000,
+  rotationIntervalMs: 10000,
   // Self-heal: the SessionStart hook (re)starts the daemon whenever it isn't
   // already running, so presence is assured whenever you use Claude Code —
   // surviving reboots, crashes, OS sleep, and a login-autostart entry (Run key

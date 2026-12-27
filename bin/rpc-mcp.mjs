@@ -30,7 +30,7 @@ import { pollDecision, pollIntervalMs } from '../engine/watch-poll.js';
 import { buildRecap, renderRecapMarkdown } from '../engine/recap.js';
 import { fmtNum } from '../engine/fmt.js';
 import { THEMES, resolveThemeByStatus } from '../engine/themes.js';
-import { TEXT_ANIMATIONS, GIF_CATALOG, GIF_PACKS, statusAssetKeyFor } from '../engine/animations.js';
+import { TEXT_ANIMATIONS, GIF_CATALOG, GIF_PACKS, statusAssetKeyFor, resolveAssetUrl } from '../engine/animations.js';
 import { LeaderElector, readLeader, LEADER_PATH } from '../engine/leader.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -264,7 +264,7 @@ function buildActivity(state) {
     const byStatus = resolveThemeByStatus(config);
     const sb = byStatus?.[state.status] || byStatus?.working;
     if (sb) {
-      const base = { details: sb.details, state: sb.state, largeImageText: sb.largeImageText };
+      const base = { details: sb.details, state: sb.state, largeImageText: sb.largeImageText, largeImageKey: sb.largeImageKey || null };
       rawFrames = Array.isArray(sb.rotation) && sb.rotation.length ? [base, ...sb.rotation] : [base];
       statusLIT = sb.largeImageText || null;
     } else {
@@ -280,9 +280,12 @@ function buildActivity(state) {
   if (frame.details) activity.details = fillTemplate(frame.details, vars).slice(0, 128);
   if (frame.state) activity.state = fillTemplate(frame.state, vars).slice(0, 128);
 
+  const useFrameGif = !cs && config.gifShowcase !== false && frame.largeImageKey;
   const largeKey = cs?.largeImageKey
     ? statusAssetKeyFor({ ...config, statusAssets: { [state.status]: cs.largeImageKey } }, state.status, state.subStatus, state.model)
-    : statusAssetKeyFor(config, state.status, state.subStatus, state.model);
+    : useFrameGif
+      ? resolveAssetUrl(frame.largeImageKey, config, state.status)
+      : statusAssetKeyFor(config, state.status, state.subStatus, state.model);
   if (largeKey) activity.largeImageKey = fillTemplate(largeKey, vars);
 
   const largeTextTpl = frame.largeImageText || statusLIT || p.largeImageText;
@@ -1084,8 +1087,9 @@ function bootEngine() {
   }
   trackTimer(setInterval(leaderTick, 1500));
 
-  // Animation + rotation + presence tick (rate-limit protected inside transmit)
-  const tickMs = Math.max(2000, config.updateIntervalMs || 4000);
+  // Animation + rotation + presence tick synced to Discord's 4-per-20s safe
+  // budget (default 5000ms) so animations advance smoothly with zero drops.
+  const tickMs = Math.max(4000, config.updateIntervalMs || 5000);
   trackTimer(setInterval(() => {
     animTick = (animTick + 1) % 10000;
     pushPresence();

@@ -6,7 +6,7 @@
 
 <p>
   <a href="https://github.com/StromOG/ClaudeRPC/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/StromOG/ClaudeRPC/ci.yml?branch=main&style=flat-square&label=CI&color=4ade80" alt="CI" /></a>
-  <a href="https://github.com/StromOG/ClaudeRPC/releases/tag/v3.1.0"><img src="https://img.shields.io/badge/version-3.1.0-de886d?style=flat-square" alt="Version 3.1.0" /></a>
+  <a href="https://github.com/StromOG/ClaudeRPC/releases/tag/v3.2.0"><img src="https://img.shields.io/badge/version-3.2.0-de886d?style=flat-square" alt="Version 3.2.0" /></a>
   <img src="https://img.shields.io/badge/node-%3E%3D18-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 18+" />
   <img src="https://img.shields.io/badge/dependencies-0-38bdf8?style=flat-square" alt="Zero Dependencies" />
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-a78bfa?style=flat-square" alt="Platforms" />
