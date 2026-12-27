@@ -1,106 +1,89 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 220" width="960" height="220" role="img" aria-label="ClaudeRPC — Discord Rich Presence for Claude">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 260" width="1000" height="260" role="img" aria-label="ClaudeRPC — Discord Rich Presence for Claude">
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0c0c0c"/>
-      <stop offset="60%" stop-color="#141112"/>
-      <stop offset="100%" stop-color="#1a1312"/>
-    </linearGradient>
-    <radialGradient id="glow" cx="50%" cy="50%" r="48%">
-      <stop offset="0%" stop-color="#de886d" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#de886d" stop-opacity="0"/>
+    <radialGradient id="aura" cx="50%" cy="46%" r="44%">
+      <stop offset="0%" stop-color="#de886d" stop-opacity="0.16"/>
+      <stop offset="55%" stop-color="#de886d" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#0b0c0e" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#de886d"/>
-      <stop offset="50%" stop-color="#f2b29b"/>
-      <stop offset="100%" stop-color="#de886d"/>
+    <linearGradient id="rule" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#de886d" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#de886d" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#de886d" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gridFade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
     <style>
-      .twinkle1 { animation: blink 2.6s ease-in-out infinite; }
-      .twinkle2 { animation: blink 3.2s ease-in-out 0.8s infinite; }
-      .twinkle3 { animation: blink 2.1s ease-in-out 1.4s infinite; }
-      .cursor   { animation: cur 1.1s steps(1) infinite; }
-      .pulse    { animation: dot 2s ease-in-out infinite; }
-      .sweep    { animation: slide 4.5s ease-in-out infinite; }
-      .float    { animation: bob 3s ease-in-out infinite; }
-      @keyframes blink { 0%,100% { opacity: 0.2; } 50% { opacity: 1; } }
-      @keyframes cur   { 0%,49%  { opacity: 1; }   50%,100% { opacity: 0; } }
-      @keyframes dot   { 0%,100% { opacity: 0.55; r: 4; } 50% { opacity: 1; r: 5.5; } }
-      @keyframes slide { 0%,100% { transform: translateX(-20px); opacity: 0.35; } 50% { transform: translateX(20px); opacity: 0.9; } }
-      @keyframes bob   { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+      .aura  { animation: breathe 4.6s ease-in-out infinite; }
+      .bob   { animation: float 3.2s ease-in-out infinite; }
+      .live  { animation: pulse 2.2s ease-in-out infinite; }
+      .shine { animation: fade 4.6s ease-in-out infinite; }
+      @keyframes breathe { 0%,100% { opacity: 0.7; } 50% { opacity: 1; } }
+      @keyframes float   { 0%,100% { transform: translateY(0px); } 50% { transform: translateY(-1.2px); } }
+      @keyframes pulse   { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+      @keyframes fade    { 0%,100% { opacity: 0.45; } 50% { opacity: 0.95; } }
     </style>
   </defs>
 
-  <!-- Card frame -->
-  <rect x="4" y="4" width="952" height="212" rx="18" fill="url(#bg)" stroke="#2b211f" stroke-width="2"/>
-  <rect x="4" y="4" width="952" height="212" rx="18" fill="url(#glow)"/>
+  <!-- Outer clean matte surface -->
+  <rect x="1" y="1" width="998" height="258" rx="16" fill="#0b0c0e" stroke="#22252c" stroke-width="1.5"/>
 
-  <!-- Subtle bottom animated accent line -->
-  <rect class="sweep" x="260" y="196" width="440" height="3" rx="1.5" fill="url(#accent)"/>
+  <!-- Subtle symmetrical architectural lines -->
+  <g fill="url(#gridFade)">
+    <rect x="200" y="1" width="1" height="258"/>
+    <rect x="800" y="1" width="1" height="258"/>
+  </g>
+  <rect x="1" y="1" width="998" height="258" rx="16" fill="url(#aura)" class="aura"/>
 
-  <!-- Pixel stars -->
-  <g fill="#de886d">
-    <rect class="twinkle1" x="86"  y="46"  width="5" height="5" rx="1"/>
-    <rect class="twinkle2" x="150" y="156" width="4" height="4" rx="1" fill="#fbbf24"/>
-    <rect class="twinkle3" x="210" y="42"  width="4" height="4" rx="1" fill="#38bdf8"/>
-    <rect class="twinkle2" x="760" y="44"  width="5" height="5" rx="1" fill="#c084fc"/>
-    <rect class="twinkle1" x="842" y="148" width="4" height="4" rx="1" fill="#4ade80"/>
-    <rect class="twinkle3" x="880" y="66"  width="4" height="4" rx="1"/>
+  <!-- Symmetrical top & bottom glowing hairlines -->
+  <rect x="220" y="1" width="560" height="1.5" fill="url(#rule)" class="shine"/>
+  <rect x="280" y="257.5" width="440" height="1.5" fill="url(#rule)" class="shine"/>
+
+  <!-- Centered pixel Clawd mascot: outer group fixes position/scale, inner group animates safely -->
+  <g transform="translate(476, 40) scale(4.8)">
+    <g class="bob">
+      <!-- shadow -->
+      <rect x="1" y="8.2" width="8" height="0.8" fill="#040404" opacity="0.9"/>
+      <!-- legs -->
+      <rect x="1" y="6" width="1" height="2" fill="#de886d"/>
+      <rect x="3" y="6" width="1" height="2" fill="#de886d"/>
+      <rect x="6" y="6" width="1" height="2" fill="#de886d"/>
+      <rect x="8" y="6" width="1" height="2" fill="#de886d"/>
+      <!-- body -->
+      <rect x="0" y="0.5" width="10" height="5.5" fill="#de886d"/>
+      <rect x="1" y="0.5" width="8" height="1" fill="#efa992"/>
+      <!-- arms -->
+      <rect x="-1.6" y="2.2" width="1.6" height="2" fill="#de886d"/>
+      <rect x="10" y="2.2" width="1.6" height="2" fill="#de886d"/>
+      <!-- eyes -->
+      <rect x="2" y="2.4" width="1" height="1.9" fill="#09090b"/>
+      <rect x="7" y="2.4" width="1" height="1.9" fill="#09090b"/>
+    </g>
   </g>
 
-  <!-- Mini pixel Clawd mascot (left) -->
-  <g class="float" transform="translate(88, 76) scale(5)">
-    <rect x="1" y="9" width="8" height="1" fill="#050505"/>
-    <rect x="1" y="7" width="1" height="2" fill="#de886d"/>
-    <rect x="3" y="7" width="1" height="2" fill="#de886d"/>
-    <rect x="6" y="7" width="1" height="2" fill="#de886d"/>
-    <rect x="8" y="7" width="1" height="2" fill="#de886d"/>
-    <rect x="0" y="1" width="10" height="6" fill="#de886d"/>
-    <rect x="1" y="1" width="8" height="1" fill="#f0a68e"/>
-    <rect x="-2" y="3" width="2" height="2" fill="#de886d"/>
-    <rect x="10" y="3" width="2" height="2" fill="#de886d"/>
-    <rect x="2" y="3" width="1" height="2" fill="#080808"/>
-    <rect x="7" y="3" width="1" height="2" fill="#080808"/>
-  </g>
-
-  <!-- Title -->
-  <text x="200" y="102" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="60" font-weight="800" fill="#f5f5f5" letter-spacing="-1.5">
+  <!-- Centered Wordmark -->
+  <text x="500" y="148" text-anchor="middle"
+        font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Helvetica, Arial, sans-serif"
+        font-size="62" font-weight="800" letter-spacing="-1.6" fill="#f4f4f5">
     Claude<tspan fill="#de886d">RPC</tspan>
   </text>
 
-  <!-- Subtitle -->
-  <text x="202" y="138" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Helvetica, Arial, sans-serif" font-size="19" fill="#b8b0ae">
-    Discord Rich Presence built inside Claude. No app. No daemon.
+  <!-- Centered Subtitle -->
+  <text x="500" y="182" text-anchor="middle"
+        font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, 'Inter', Helvetica, Arial, sans-serif"
+        font-size="17" font-weight="400" letter-spacing="0.2" fill="#8b919d">
+    Discord Rich Presence inside Claude. No daemon. Clears on exit.
   </text>
 
-  <!-- Status pill -->
-  <rect x="202" y="156" width="256" height="26" rx="13" fill="#1b1616" stroke="#362825" stroke-width="1"/>
-  <circle class="pulse" cx="220" cy="169" r="4" fill="#4ade80"/>
-  <text x="234" y="174" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" fill="#d8d1cf">
-    &gt;_ 16 Clawd GIFs · 7 themes
-  </text>
-  <rect class="cursor" x="441" y="162" width="6" height="13" fill="#de886d"/>
-
-  <!-- Mini Discord-style card preview (right) -->
-  <g transform="translate(658, 52)">
-    <rect x="0" y="0" width="246" height="116" rx="12" fill="#161618" stroke="#2d2d33" stroke-width="1.2"/>
-    <text x="14" y="21" font-family="'Segoe UI', Arial, sans-serif" font-size="9.5" font-weight="700" fill="#9ca3af" letter-spacing="0.6">PLAYING A GAME</text>
-    <rect x="14" y="32" width="64" height="64" rx="10" fill="#0c0c0c" stroke="#2b211f" stroke-width="1"/>
-    <!-- tiny pixel clawd inside preview card -->
-    <g transform="translate(26, 48) scale(4)">
-      <rect x="0" y="1" width="10" height="5" fill="#de886d"/>
-      <rect x="1" y="1" width="8" height="1" fill="#f0a68e"/>
-      <rect x="-1.5" y="2.5" width="1.5" height="1.5" fill="#de886d"/>
-      <rect x="10" y="2.5" width="1.5" height="1.5" fill="#de886d"/>
-      <rect x="2" y="2.5" width="1" height="1.5" fill="#080808"/>
-      <rect x="7" y="2.5" width="1" height="1.5" fill="#080808"/>
-      <rect x="1" y="6" width="1" height="1.5" fill="#de886d"/>
-      <rect x="3" y="6" width="1" height="1.5" fill="#de886d"/>
-      <rect x="6" y="6" width="1" height="1.5" fill="#de886d"/>
-      <rect x="8" y="6" width="1" height="1.5" fill="#de886d"/>
-    </g>
-    <text x="90" y="47" font-family="'Segoe UI', Arial, sans-serif" font-size="13" font-weight="700" fill="#f5f5f5">Claude Code</text>
-    <text x="90" y="65" font-family="'Segoe UI', Arial, sans-serif" font-size="11.5" fill="#d1d5db">✦ Working in my-app</text>
-    <text x="90" y="81" font-family="'Segoe UI', Arial, sans-serif" font-size="11" fill="#9ca3af">Debugging · 2m · 18k</text>
-    <text x="90" y="97" font-family="ui-monospace, Consolas, monospace" font-size="10.5" fill="#4ade80">04:12 elapsed</text>
+  <!-- Symmetrical Minimal Meta Line with Live Dot -->
+  <g transform="translate(500, 218)">
+    <circle class="live" cx="-154" cy="-4.5" r="3.5" fill="#4ade80"/>
+    <text x="6" y="0" text-anchor="middle"
+          font-family="ui-monospace, SFMono-Regular, 'Cascadia Mono', Menlo, Consolas, monospace"
+          font-size="12.5" letter-spacing="0.6" fill="#6b7280">
+      16 Clawd GIFs  ·  7 themes  ·  auto-update
+    </text>
   </g>
 </svg>

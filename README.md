@@ -1,355 +1,410 @@
 <div align="center">
 
-<img src="./assets/banner.svg" alt="ClaudeRPC — Discord Rich Presence for Claude" width="100%" />
+<img src="./assets/banner.svg" alt="ClaudeRPC — Discord Rich Presence inside Claude" width="100%" />
+
+<br /><br />
+
+<p>
+  <a href="https://github.com/StromOG/ClaudeRPC/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/StromOG/ClaudeRPC/ci.yml?branch=main&style=flat-square&label=build&color=4ade80" alt="CI" /></a>&nbsp;
+  <a href="https://github.com/StromOG/ClaudeRPC/releases/tag/v3.3.0"><img src="https://img.shields.io/badge/release-v3.3.0-de886d?style=flat-square" alt="v3.3.0" /></a>&nbsp;
+  <img src="https://img.shields.io/badge/node-%3E%3D18-22c55e?style=flat-square" alt="Node 18+" />&nbsp;
+  <img src="https://img.shields.io/badge/deps-0-38bdf8?style=flat-square" alt="Zero Dependencies" />&nbsp;
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-52525b?style=flat-square" alt="MIT" /></a>
+</p>
 
 <br />
 
 <p>
-  <a href="https://github.com/StromOG/ClaudeRPC/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/StromOG/ClaudeRPC/ci.yml?branch=main&style=flat-square&label=CI&color=4ade80" alt="CI" /></a>
-  <a href="https://github.com/StromOG/ClaudeRPC/releases/tag/v3.2.0"><img src="https://img.shields.io/badge/version-3.2.0-de886d?style=flat-square" alt="Version 3.2.0" /></a>
-  <img src="https://img.shields.io/badge/node-%3E%3D18-339933?style=flat-square&logo=nodedotjs&logoColor=white" alt="Node 18+" />
-  <img src="https://img.shields.io/badge/dependencies-0-38bdf8?style=flat-square" alt="Zero Dependencies" />
-  <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-a78bfa?style=flat-square" alt="Platforms" />
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-gray?style=flat-square" alt="MIT License" /></a>
-</p>
-
-<p>
-  <strong>Shows what you're doing in Claude on your Discord profile.</strong><br />
-  Starts when Claude opens. Clears when Claude closes. Nothing else runs in the background.
-</p>
-
-<p>
-  <a href="#setup">Setup</a> •
-  <a href="#animations">Animations</a> •
-  <a href="#themes">Themes</a> •
-  <a href="#commands">Commands</a> •
-  <a href="#customize">Customize</a> •
-  <a href="#troubleshooting">Troubleshooting</a>
+  <a href="#setup">Setup</a>&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+  <a href="#animations">Animations</a>&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+  <a href="#auto-update">Auto-Update</a>&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+  <a href="#themes">Themes</a>&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+  <a href="#commands">Commands</a>&nbsp;&nbsp;&nbsp;·&nbsp;&nbsp;&nbsp;
+  <a href="#customize">Customize</a>
 </p>
 
 </div>
 
----
-
-## In Action
-
-<table>
-  <tr>
-    <td align="center" width="25%">
-      <img src="./assets/animations/clawd-working-building.gif" width="128" alt="Working" /><br />
-      <b>Building</b><br />
-      <sub>Active edits & tools</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="./assets/animations/clawd-thinking.gif" width="128" alt="Thinking" /><br />
-      <b>Thinking</b><br />
-      <sub>Model reasoning</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="./assets/animations/clawd-shipped.gif" width="128" alt="Shipped" /><br />
-      <b>Shipped</b><br />
-      <sub>Commits, pushes & PRs</sub>
-    </td>
-    <td align="center" width="25%">
-      <img src="./assets/animations/clawd-coffee.gif" width="128" alt="Idle" /><br />
-      <b>Idle</b><br />
-      <sub>Waiting between prompts</sub>
-    </td>
-  </tr>
-</table>
+<br /><br />
 
 ---
 
-## Why This Exists
-
-- **No separate app.** Runs straight inside Claude via MCP and lifecycle hooks.
-- **No startup entry.** No `.exe`, no tray icon, no Windows Run key, no LaunchAgent.
-- **No `npm install`.** Pure Node.js standard library (`0` dependencies).
-- **Update-proof.** Uses a version-agnostic launcher so Claude Code and Claude Desktop updates don't break it.
-- **Works with multiple windows.** Atomic leader election shares one Discord socket across all open Claude sessions and shows party size (`2 of 2`).
-
----
+<br />
 
 ## Setup
 
-Requires **Node.js 18+** and **Discord desktop** running locally.
+Requires **Node.js 18+** and **Discord desktop**.
 
-### 1. Claude Code
+<br />
 
-Run these two commands inside Claude Code:
+<table>
+  <tr>
+    <th width="50%" align="left">Claude Code</th>
+    <th width="50%" align="left">Claude Desktop</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <br />
+      Run both commands inside Claude Code:
+      <br /><br />
+      <pre>/plugin marketplace add StromOG/ClaudeRPC
+/plugin install ClaudeRPC@ClaudeRPC</pre>
+      Open a session. Presence appears automatically.
+      <br /><br />
+    </td>
+    <td valign="top">
+      <br />
+      Run once after installing the plugin:
+      <br /><br />
+      <pre>node ~/.claude/plugins/marketplaces/ClaudeRPC/scripts/setup-desktop.mjs</pre>
+      Starts when Claude Desktop opens. Clears when it closes.
+      <br /><br />
+    </td>
+  </tr>
+</table>
 
-```text
-/plugin marketplace add StromOG/ClaudeRPC
-/plugin install ClaudeRPC@ClaudeRPC
-```
+<p>
+  <sub><b>Windows PowerShell:</b> <code>node "$env:USERPROFILE\.claude\plugins\marketplaces\ClaudeRPC\scripts\setup-desktop.mjs"</code></sub>
+</p>
 
-Done. Open or restart a session and Discord updates automatically.
+<p>
+  <sub><b>Discord setting:</b> User Settings → Activity Privacy → enable <i>Share your detected activities with others</i>.</sub>
+</p>
 
-### 2. Claude Desktop (optional)
-
-Claude Desktop only starts plugin MCP servers when a **Code** session is open. If you want your Discord card to appear the moment **Claude Desktop itself** opens (and clear the moment it closes), run this once:
-
-```sh
-node ~/.claude/plugins/marketplaces/ClaudeRPC/scripts/setup-desktop.mjs
-```
-
-On Windows PowerShell:
-
-```powershell
-node "$env:USERPROFILE\.claude\plugins\marketplaces\ClaudeRPC\scripts\setup-desktop.mjs"
-```
-
-This copies a tiny version-agnostic launcher to your config folder (`%APPDATA%\claude-rpc\clauderpc-launcher.mjs`) and wires it into your Claude Desktop config automatically. No version numbers are hardcoded, so future updates work without touching it again.
-
-Restart Claude Desktop once after running it.
-
-### 3. Discord Check
-
-Make sure Discord is sharing activity:
-
-> **Discord → User Settings → Activity Privacy → Share your detected activities with others → ON**
+<br /><br />
 
 ---
+
+<br />
 
 ## Animations
 
-All **16 Clawd pixel-art GIFs** ship inside `assets/animations/` and load out of the box from this repo. No hosting or image uploads needed.
+All **16 pixel-art Clawd GIFs** are optimized (`512×512`, uniform frame timing, `loop=0`, full-frame disposal) for smooth playback through Discord's media proxy. No separate hosting or manual upload required.
 
-### Status GIFs
+<br />
+
+<div align="center">
 
 <table>
   <tr>
-    <td align="center" width="20%">
-      <img src="./assets/animations/clawd-working-building.gif" width="96" alt="Working Building" /><br />
-      <sub><code>working</code></sub>
+    <td align="center" width="25%">
+      <br />
+      <img src="./assets/animations/clawd-working-building.gif" width="112" height="112" alt="working" /><br /><br />
+      <b>Building</b><br />
+      <sub><code>working</code></sub><br /><br />
     </td>
-    <td align="center" width="20%">
-      <img src="./assets/animations/clawd-working-typing.gif" width="96" alt="Working Typing" /><br />
-      <sub><code>default model</code></sub>
+    <td align="center" width="25%">
+      <br />
+      <img src="./assets/animations/clawd-working-typing.gif" width="112" height="112" alt="typing" /><br /><br />
+      <b>Typing</b><br />
+      <sub><code>default model</code></sub><br /><br />
     </td>
-    <td align="center" width="20%">
-      <img src="./assets/animations/clawd-thinking.gif" width="96" alt="Thinking" /><br />
-      <sub><code>thinking</code></sub>
+    <td align="center" width="25%">
+      <br />
+      <img src="./assets/animations/clawd-thinking.gif" width="112" height="112" alt="thinking" /><br /><br />
+      <b>Thinking</b><br />
+      <sub><code>thinking</code></sub><br /><br />
     </td>
-    <td align="center" width="20%">
-      <img src="./assets/animations/clawd-compacting.gif" width="96" alt="Compacting" /><br />
-      <sub><code>compacting</code></sub>
-    </td>
-    <td align="center" width="20%">
-      <img src="./assets/animations/clawd-shipped.gif" width="96" alt="Shipped" /><br />
-      <sub><code>shipped</code></sub>
+    <td align="center" width="25%">
+      <br />
+      <img src="./assets/animations/clawd-compacting.gif" width="112" height="112" alt="compacting" /><br /><br />
+      <b>Compacting</b><br />
+      <sub><code>compacting</code></sub><br /><br />
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="./assets/animations/clawd-notification.gif" width="96" alt="Notification" /><br />
-      <sub><code>notification</code></sub>
+      <br />
+      <img src="./assets/animations/clawd-shipped.gif" width="112" height="112" alt="shipped" /><br /><br />
+      <b>Shipped</b><br />
+      <sub><code>commit / push / PR</code></sub><br /><br />
     </td>
     <td align="center">
-      <img src="./assets/animations/clawd-coffee.gif" width="96" alt="Coffee Idle" /><br />
-      <sub><code>idle</code></sub>
+      <br />
+      <img src="./assets/animations/clawd-notification.gif" width="112" height="112" alt="notification" /><br /><br />
+      <b>Waiting</b><br />
+      <sub><code>notification</code></sub><br /><br />
     </td>
     <td align="center">
-      <img src="./assets/animations/clawd-sleeping.gif" width="96" alt="Sleeping" /><br />
-      <sub><code>stale</code></sub>
+      <br />
+      <img src="./assets/animations/clawd-coffee.gif" width="112" height="112" alt="idle" /><br /><br />
+      <b>Coffee Break</b><br />
+      <sub><code>idle</code></sub><br /><br />
     </td>
     <td align="center">
-      <img src="./assets/animations/clawd-error.gif" width="96" alt="Error" /><br />
-      <sub><code>error</code></sub>
+      <br />
+      <img src="./assets/animations/clawd-sleeping.gif" width="112" height="112" alt="stale" /><br /><br />
+      <b>Sleeping</b><br />
+      <sub><code>stale</code></sub><br /><br />
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <br />
+      <img src="./assets/animations/clawd-debugging.gif" width="112" height="112" alt="debugging" /><br /><br />
+      <b>Debugging</b><br />
+      <sub><code>tests / bugs</code></sub><br /><br />
     </td>
     <td align="center">
-      <img src="./assets/animations/clawd-celebrating.gif" width="96" alt="Celebrating" /><br />
-      <sub><code>subagent</code></sub>
+      <br />
+      <img src="./assets/animations/clawd-reading.gif" width="112" height="112" alt="reading" /><br /><br />
+      <b>Reading</b><br />
+      <sub><code>read / fetch</code></sub><br /><br />
+    </td>
+    <td align="center">
+      <br />
+      <img src="./assets/animations/clawd-terminal.gif" width="112" height="112" alt="terminal" /><br /><br />
+      <b>Terminal</b><br />
+      <sub><code>bash</code></sub><br /><br />
+    </td>
+    <td align="center">
+      <br />
+      <img src="./assets/animations/clawd-celebrating.gif" width="112" height="112" alt="subagent" /><br /><br />
+      <b>Celebrating</b><br />
+      <sub><code>subagent / milestone</code></sub><br /><br />
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <br />
+      <img src="./assets/animations/clawd-opus.gif" width="112" height="112" alt="opus" /><br /><br />
+      <b>Opus</b><br />
+      <sub><code>model</code></sub><br /><br />
+    </td>
+    <td align="center">
+      <br />
+      <img src="./assets/animations/clawd-sonnet.gif" width="112" height="112" alt="sonnet" /><br /><br />
+      <b>Sonnet</b><br />
+      <sub><code>model</code></sub><br /><br />
+    </td>
+    <td align="center">
+      <br />
+      <img src="./assets/animations/clawd-haiku.gif" width="112" height="112" alt="haiku" /><br /><br />
+      <b>Haiku</b><br />
+      <sub><code>model</code></sub><br /><br />
+    </td>
+    <td align="center">
+      <br />
+      <img src="./assets/animations/clawd-error.gif" width="112" height="112" alt="error" /><br /><br />
+      <b>Error</b><br />
+      <sub><code>tool failure</code></sub><br /><br />
     </td>
   </tr>
 </table>
 
-### Sub-status & Model GIFs
+</div>
+
+<br />
+
+### GIF Packs & Live Text Glyphs
 
 <table>
   <tr>
-    <td align="center" width="16.6%">
-      <img src="./assets/animations/clawd-debugging.gif" width="96" alt="Debugging" /><br />
-      <sub><code>debugging</code></sub>
+    <th width="50%" align="left">GIF Packs</th>
+    <th width="50%" align="left">Text Animations (5s safe tick)</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <br />
+      <code>clawd-extended</code> — all 16 GIFs <i>(default)</i><br /><br />
+      <code>clawd-model</code> — Opus / Sonnet / Haiku focus<br /><br />
+      <code>clawd-cozy</code> — coffee, reading, celebrating<br /><br />
+      <code>clawd-hacker</code> — terminal, debugging, rockets<br /><br />
+      <code>hosted</code> — 4-GIF fallback mirror
+      <br /><br />
     </td>
-    <td align="center" width="16.6%">
-      <img src="./assets/animations/clawd-reading.gif" width="96" alt="Reading" /><br />
-      <sub><code>reading</code></sub>
-    </td>
-    <td align="center" width="16.6%">
-      <img src="./assets/animations/clawd-terminal.gif" width="96" alt="Terminal" /><br />
-      <sub><code>terminal</code></sub>
-    </td>
-    <td align="center" width="16.6%">
-      <img src="./assets/animations/clawd-opus.gif" width="96" alt="Opus" /><br />
-      <sub><code>opus</code></sub>
-    </td>
-    <td align="center" width="16.6%">
-      <img src="./assets/animations/clawd-sonnet.gif" width="96" alt="Sonnet" /><br />
-      <sub><code>sonnet</code></sub>
-    </td>
-    <td align="center" width="16.6%">
-      <img src="./assets/animations/clawd-haiku.gif" width="96" alt="Haiku" /><br />
-      <sub><code>haiku</code></sub>
+    <td valign="top">
+      <br />
+      <code>sparkle</code> &nbsp; <code>✦ ✧ ✶ ✷ ✸</code><br /><br />
+      <code>braille</code> &nbsp; <code>⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧</code><br /><br />
+      <code>pulse</code> &nbsp;&nbsp;&nbsp; <code>○ ◔ ◑ ◕ ●</code><br /><br />
+      <code>wave</code> &nbsp;&nbsp;&nbsp;&nbsp; <code>▁▂▃ ▂▃▄ ▃▄▅ ▄▅▆ ▅▆▇</code><br /><br />
+      <code>blocks</code> &nbsp;&nbsp; <code>▱▱▱▱ ▰▱▱▱ ▰▰▱▱ ▰▰▰▱</code>
+      <br /><br />
     </td>
   </tr>
 </table>
 
-### GIF Packs
+<sub>While idle, <code>gifShowcase: true</code> cycles the GIFs across rotation frames so the card stays lively. Also available: <code>orbit</code>, <code>terminal</code>, <code>dots</code>, <code>arrow</code>, and <code>none</code>.</sub>
 
-Switch packs anytime with `rpc_set_animation`:
-
-| Pack | What it uses |
-| --- | --- |
-| `clawd-extended` | All 16 GIFs mapped by status, sub-status, and model *(default)* |
-| `clawd-model` | Prioritizes Opus (crown), Sonnet (headphones), Haiku (dash) |
-| `clawd-cozy` | Reading, coffee idle, soft thinking, celebrating |
-| `clawd-hacker` | CRT terminal, bug hunting, rocket ships |
-| `hosted` | Legacy 4-GIF fallback mirror (`cdn.qualit.ly`) |
-
-### Live Text Animations
-
-Every card also animates a glyph safely under Discord's rate limit (`4` writes per `20s`):
-
-| Style | Frames | Style | Frames |
-| --- | --- | --- | --- |
-| `sparkle` | `✦ ✧ ✶ ✷ ✸` | `orbit` | `◐ ◓ ◑ ◒` |
-| `braille` | `⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏` | `terminal` | `>_█` / `>_ ` |
-| `pulse` | `○ ◔ ◑ ◕ ●` | `dots` | `· ·· ··· ····` |
-| `wave` | `▁▂▃ ▂▃▄ ▃▄▅ ▄▅▆ ▅▆▇` | `arrow` | `▸▹▹ ▹▸▹ ▹▹▸` |
-| `blocks` | `▱▱▱▱ ▰▱▱▱ ▰▰▱▱ ▰▰▰▱` | `none` | *(off)* |
+<br /><br />
 
 ---
+
+<br />
+
+## Auto-Update
+
+ClaudeRPC keeps itself up to date silently without breaking your active session or touching your config.
+
+<br />
+
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <br />
+      <b>1. Silent Check</b><br /><br />
+      <sub>Checks <code>StromOG/ClaudeRPC</code> 25 seconds after launch, then once every 6 hours. Uses GitHub Releases with a raw manifest fallback if rate-limited.</sub>
+      <br /><br />
+    </td>
+    <td width="33%" valign="top">
+      <br />
+      <b>2. Safe Staging</b><br /><br />
+      <sub>Downloads the update to a temporary folder, verifies <code>plugin.json</code>, <code>bin/rpc-mcp.mjs</code>, and <code>engine/discord-ipc.js</code>, then promotes it alongside the old version for rollback.</sub>
+      <br /><br />
+    </td>
+    <td width="33%" valign="top">
+      <br />
+      <b>3. Clean Switch</b><br /><br />
+      <sub>Your current session keeps running untouched. On the next Claude launch, the versionless launcher (<code>clauderpc-launcher.mjs</code>) starts the new version automatically.</sub>
+      <br /><br />
+    </td>
+  </tr>
+</table>
+
+<br />
+
+- Check or apply manually anytime with `rpc_update` (`action: "status" | "check" | "apply"`).
+- Turn off automatic updates with `"autoUpdate": false` in `config.json` or env `CLAUDE_RPC_NO_AUTOUPDATE=1`.
+- Your config, stats, streaks, and custom templates are never overwritten.
+
+<br /><br />
+
+---
+
+<br />
 
 ## Themes
 
-Pick one with `/ClaudeRPC:config` or `rpc_set_theme`:
-
-| Theme | Look | Default Animation |
-| --- | --- | --- |
-| `default` | Clean status + live glyph + stats rotation | `sparkle` |
-| `cyber` | `[▁▂▃] EXEC // project` terminal style | `wave` |
-| `cozy` | Relaxed wording ("tinkering", "taking a breather") | `pulse` |
+| Theme | Style | Glyph |
+| :--- | :--- | :--- |
+| `default` | Clean live status, stats rotation, GIF showcase | `sparkle` |
+| `cyber` | Bracketed operator format (`EXEC // project`) | `wave` |
+| `cozy` | Relaxed phrasing (`tinkering`, `taking a breather`) | `pulse` |
 | `minimal` | Quiet status and project only | `dots` |
-| `nerd` | Dense stats: branch, tokens, cost, cache %, churn | `braille` |
+| `nerd` | Dense metrics: branch, tokens, cost, cache %, churn | `braille` |
 | `stealth` | Hides project, file, branch, and repo links | `orbit` |
 | `flex` | Spotlights lifetime hours, streaks, and totals | `blocks` |
 
+<br /><br />
+
 ---
+
+<br />
 
 ## Commands
 
-### Slash Commands
+<table>
+  <tr>
+    <th width="50%" align="left">Slash Commands</th>
+    <th width="50%" align="left">MCP Tools (18)</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <br />
+      <code>/ClaudeRPC:status</code> — live card & connection<br /><br />
+      <code>/ClaudeRPC:config</code> — themes, buttons, goals<br /><br />
+      <code>/ClaudeRPC:animations</code> — GIF packs & glyphs<br /><br />
+      <code>/ClaudeRPC:pause</code> — snooze or resume<br /><br />
+      <code>/ClaudeRPC:stats</code> — usage & standup recap<br /><br />
+      <code>/ClaudeRPC:dashboard</code> — local web UI
+      <br /><br />
+    </td>
+    <td valign="top">
+      <br />
+      <b>Presence</b><br />
+      <sub><code>rpc_status</code> · <code>rpc_preview</code> · <code>rpc_set_theme</code> · <code>rpc_set_animation</code> · <code>rpc_list_animations</code> · <code>rpc_configure</code> · <code>rpc_set_custom_status</code> · <code>rpc_pause</code> · <code>rpc_resume</code></sub><br /><br />
+      <b>Stats</b><br />
+      <sub><code>get_lifetime_stats</code> · <code>get_today</code> · <code>get_top_files</code> · <code>get_model_split</code> · <code>get_recap</code> · <code>rpc_scan</code></sub><br /><br />
+      <b>System</b><br />
+      <sub><code>rpc_update</code> · <code>rpc_dashboard</code> · <code>rpc_doctor</code></sub>
+      <br /><br />
+    </td>
+  </tr>
+</table>
 
-| Command | What it does |
-| --- | --- |
-| `/ClaudeRPC:status` | Show Discord connection, leader status, active theme, and card preview |
-| `/ClaudeRPC:config` | Change theme, app name, buttons, goals, budget, triggers, or custom status |
-| `/ClaudeRPC:animations` | Browse and switch GIF packs and text animation styles |
-| `/ClaudeRPC:pause` | Snooze presence for N minutes (or until resumed) |
-| `/ClaudeRPC:stats` | Lifetime hours, today's activity, top files, model split, or standup recap |
-| `/ClaudeRPC:dashboard` | Start/stop the built-in local web dashboard (`/`, `/settings`, `/wrapped`) |
-
-### MCP Tools (17)
-
-- **Presence:** `rpc_status`, `rpc_preview`, `rpc_set_theme`, `rpc_set_animation`, `rpc_list_animations`, `rpc_configure`, `rpc_set_custom_status`, `rpc_pause`, `rpc_resume`
-- **Stats:** `get_lifetime_stats`, `get_today`, `get_top_files`, `get_model_split`, `get_recap`, `rpc_scan`
-- **Tools:** `rpc_dashboard`, `rpc_doctor`
+<br /><br />
 
 ---
 
+<br />
+
 ## Customize
 
-Config lives in your OS app-data folder and survives plugin updates:
+Config lives outside the plugin folder so updates never wipe it:
 
-- **Windows:** `%APPDATA%\claude-rpc\config.json`
-- **macOS:** `~/Library/Application Support/claude-rpc/config.json`
-- **Linux:** `~/.config/claude-rpc/config.json`
+| OS | Path |
+| :--- | :--- |
+| Windows | `%APPDATA%\claude-rpc\config.json` |
+| macOS | `~/Library/Application Support/claude-rpc/config.json` |
+| Linux | `~/.config/claude-rpc/config.json` |
 
-Everything reloads live when saved — or just ask Claude to call `rpc_configure`.
+<br />
 
 ```json
 {
   "appName": "Claude Code",
-  "theme": "cyber",
-  "animationStyle": "wave",
-  "assetsBaseUrl": "https://raw.githubusercontent.com/StromOG/ClaudeRPC/main/assets/animations",
-  "showElapsed": true,
-  "showPartySize": true,
-  "errorFrameSec": 15,
-  "shippedFrameSec": 60,
+  "theme": "default",
+  "animationStyle": "sparkle",
+  "gifShowcase": true,
+  "updateIntervalMs": 5000,
+  "rotationIntervalMs": 10000,
+  "autoUpdate": true,
+  "update": { "auto": true, "checkIntervalHours": 6 },
   "goals": { "dailyHours": 4, "dailyPrompts": 40, "weeklyHours": 20 },
   "budget": { "monthly": 50, "warnAtPct": 80 },
   "triggers": [
     { "match": "npm (run )?build", "details": "Building {project}", "state": "Bundling..." }
-  ],
-  "notify": { "enabled": true, "onNotification": true },
-  "presence": {
-    "githubButton": true,
-    "buttons": [
-      { "label": "Get ClaudeRPC", "url": "https://github.com/StromOG/ClaudeRPC" }
-    ]
-  }
+  ]
 }
 ```
 
-### Progress Bars & Template Variables
+<br />
 
-Available in any custom template: `{animFrame}`, `{project}`, `{modelPretty}`, `{subStatusLabel}`, `{currentFilePretty}`, `{toolElapsed}`, `{tokensLabel}`, `{todayHours}`, `{todayCostFmt}`, `{allHours}`, `{allTokensFmt}`, `{allCostFmt}`, `{allCachePctLabel}`, `{streakLabel}`, `{gitBranch}`, `{lastCommit}`, `{justShippedLabel}`, `{errorSummary}`, `{goalBar}`, `{budgetBar}`, `{usageBar}`, `{weekUsageBar}`.
+**Template variables:** `{animFrame}`, `{project}`, `{modelPretty}`, `{subStatusLabel}`, `{currentFilePretty}`, `{toolElapsed}`, `{tokensLabel}`, `{todayHours}`, `{todayCostFmt}`, `{allHours}`, `{allTokensFmt}`, `{allCostFmt}`, `{allCachePctLabel}`, `{streakLabel}`, `{gitBranch}`, `{lastCommit}`, `{justShippedLabel}`, `{errorSummary}`, `{goalBar}`, `{budgetBar}`, `{usageBar}`, `{weekUsageBar}`.
 
-### Pin a Custom Status
-
-Ask Claude:
-> "Set my ClaudeRPC status to `Shipping v2.0` with state `almost done` for 30 minutes."
-
-Or clear it anytime with `rpc_set_custom_status` (`clear: true`).
-
-### Regenerate GIFs
-
-Edit `scripts/generate-animations.py` (Python 3 + Pillow) and run:
-
-```sh
-python scripts/generate-animations.py
-```
-
-Want your own hosted copy? Push your GIFs anywhere over HTTPS and set `assetsBaseUrl`, or upload them under matching names in your Discord Developer Portal app.
+<br /><br />
 
 ---
 
-## Updating
-
-```text
-/plugin marketplace update ClaudeRPC
-/plugin update ClaudeRPC@ClaudeRPC
-```
-
-Because `clauderpc-launcher.mjs` picks the newest installed version dynamically, you don't need to re-run `setup-desktop.mjs` after updates.
-
----
+<br />
 
 ## Troubleshooting
 
-**Nothing shows up in Discord**
-1. Open **Discord → User Settings → Activity Privacy** and enable **Share your detected activities with others**.
-2. Ask Claude to run `rpc_doctor` — check `connected: true`, `clientIdValid: true`, and `discordIpcCandidates`.
-3. Check the log at `%TEMP%\claude-rpc\daemon.log` (POSIX: `/tmp/claude-rpc/daemon.log`).
+<details>
+<summary><b>Nothing appears on Discord</b></summary>
+<br />
+1. Enable <b>Discord → User Settings → Activity Privacy → Share your detected activities with others</b>.<br />
+2. Run <code>rpc_doctor</code> inside Claude and verify <code>connected: true</code> and <code>clientIdValid: true</code>.<br />
+3. Check the log at <code>%TEMP%\claude-rpc\daemon.log</code> (macOS/Linux: <code>/tmp/claude-rpc/daemon.log</code>).
+</details>
 
-**I used the old standalone `claude-rpc` app before**
-Stop `claude-rpc.exe`, remove its old `_claudeRpc` hooks from `~/.claude/settings.json`, and remove the `ClaudeRPC` entry from `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` so two clients don't fight over Discord IPC.
+<details>
+<summary><b>I previously ran the standalone claude-rpc app</b></summary>
+<br />
+Stop <code>claude-rpc.exe</code>, delete its old <code>_claudeRpc</code> hooks from <code>~/.claude/settings.json</code>, and remove the <code>ClaudeRPC</code> entry from <code>HKCU\Software\Microsoft\Windows\CurrentVersion\Run</code> so only this plugin writes to Discord.
+</details>
 
-**Tests**
+<details>
+<summary><b>Regenerate GIFs or run tests</b></summary>
+<br />
+<pre>python scripts/generate-animations.py
+npm test</pre>
+</details>
 
-```sh
-npm test
-```
+<details>
+<summary><b>Uninstall</b></summary>
+<br />
+1. Run <code>/plugin uninstall ClaudeRPC@ClaudeRPC</code> inside Claude Code.<br />
+2. If you ran <code>setup-desktop.mjs</code>, remove the <code>"ClaudeRPC"</code> entry from <code>mcpServers</code> in your <code>claude_desktop_config.json</code>.
+</details>
 
-## Uninstall
-
-1. Inside Claude Code: `/plugin uninstall ClaudeRPC@ClaudeRPC`
-2. If you ran `setup-desktop.mjs`, remove `"ClaudeRPC"` from `mcpServers` in your `claude_desktop_config.json`.
+<br /><br />
 
 ---
 
+<br />
+
 <div align="center">
-  <sub>Built on top of <a href="https://github.com/rar-file/claude-rpc">rar-file/claude-rpc</a> · <a href="./LICENSE">MIT License</a></sub>
+  <sub>Zero daemon · Zero dependencies · Built on <a href="https://github.com/rar-file/claude-rpc">rar-file/claude-rpc</a> · <a href="./LICENSE">MIT License</a></sub>
 </div>

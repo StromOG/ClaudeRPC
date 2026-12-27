@@ -39,6 +39,7 @@ export const DEFAULT_CONFIG = {
   // to disable that and manage the daemon yourself with `claude-rpc start` /
   // `stop`.
   autostart: true,
+  autoUpdate: true,
   // Minimum gap (ms) between Discord SET_ACTIVITY writes. Discord hard-limits
   // activity updates (~5 per 20s); blowing past it makes the client EMPTY the
   // presence and stop updating until the writes stop. Claude Code fires hooks

@@ -14,6 +14,7 @@ import { readState, statePathFor } from '../engine/state.js';
 import { buildVars, fillTemplate, applyError } from '../engine/format.js';
 import { DEFAULT_CONFIG } from '../engine/default-config.js';
 import { encodeFrame, createFrameDecoder, formatActivity } from '../engine/discord-ipc.js';
+import { parseSemver, isNewerVersion } from '../engine/auto-update.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -158,7 +159,16 @@ test('discord IPC frame round-trip and activity formatting', () => {
   assert.equal(payload.activity.details, 'Testing');
 });
 
-test('MCP server responds over stdio, exposes 17 tools, and exits cleanly on EOF', async () => {
+test('auto-updater semver comparison works cleanly', () => {
+  assert.deepEqual(parseSemver('v3.3.1'), [3, 3, 1]);
+  assert.equal(isNewerVersion('3.3.1', '3.3.0'), true);
+  assert.equal(isNewerVersion('4.0.0', '3.9.9'), true);
+  assert.equal(isNewerVersion('3.3.0', '3.3.0'), false);
+  assert.equal(isNewerVersion('3.2.9', '3.3.0'), false);
+  assert.ok(existsSync(join(ROOT, 'engine', 'auto-update.js')));
+});
+
+test('MCP server responds over stdio, exposes 18 tools, and exits cleanly on EOF', async () => {
   const child = spawn(process.execPath, [join(ROOT, 'bin', 'rpc-mcp.mjs')], {
     stdio: ['pipe', 'pipe', 'pipe'],
     env: { ...process.env, CLAUDE_RPC_NO_AUTOSTART: '1' },
@@ -197,7 +207,7 @@ test('MCP server responds over stdio, exposes 17 tools, and exits cleanly on EOF
     await waitFor(6);
     const byId = new Map(replies.map((r) => [r.id, r]));
     assert.equal(byId.get(1).result.serverInfo.name, 'ClaudeRPC');
-    assert.equal(byId.get(2).result.tools.length, 17);
+    assert.equal(byId.get(2).result.tools.length, 18);
     const anims = JSON.parse(byId.get(3).result.content[0].text);
     assert.equal(anims.bundledGifs.length, 16);
     const preview = JSON.parse(byId.get(4).result.content[0].text);

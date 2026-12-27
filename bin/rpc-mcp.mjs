@@ -32,6 +32,7 @@ import { fmtNum } from '../engine/fmt.js';
 import { THEMES, resolveThemeByStatus } from '../engine/themes.js';
 import { TEXT_ANIMATIONS, GIF_CATALOG, GIF_PACKS, statusAssetKeyFor, resolveAssetUrl } from '../engine/animations.js';
 import { LeaderElector, readLeader, LEADER_PATH } from '../engine/leader.js';
+import { runAutoUpdateCheck, readUpdateState } from '../engine/auto-update.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PLUGIN_ROOT = resolve(__dirname, '..');
@@ -698,6 +699,10 @@ const TOOLS = {
         animTick,
         assetsBaseUrl: config.assetsBaseUrl || null,
         largeImageKey: card?.largeImageKey || null,
+        autoUpdate: {
+          enabled: process.env.CLAUDE_RPC_NO_AUTOUPDATE !== '1' && config.autoUpdate !== false && config.update?.auto !== false,
+          ...readUpdateState(),
+        },
         liveSessionCount: state._liveCount ?? liveSessions.length,
         status: state.status,
         subStatus: state.subStatus || null,
@@ -928,6 +933,35 @@ const TOOLS = {
       return `Scan complete: ${res.scanned} parsed, ${res.skipped} cached, ${res.total} total — ${fmtH(agg.activeMs)} active, ${agg.sessions || 0} sessions.`;
     },
   },
+  rpc_update: {
+    description: 'Check or silently stage the latest ClaudeRPC update from GitHub (StromOG/ClaudeRPC). Updates apply cleanly on the next Claude launch via the versionless launcher.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        action: { type: 'string', enum: ['status', 'check', 'apply'] },
+      },
+      additionalProperties: false,
+    },
+    async handler(args = {}) {
+      const action = args.action || 'status';
+      if (action === 'status') {
+        const s = readUpdateState();
+        return JSON.stringify({
+          currentVersion: PLUGIN_VERSION,
+          enabled: process.env.CLAUDE_RPC_NO_AUTOUPDATE !== '1' && config.autoUpdate !== false && config.update?.auto !== false,
+          ...s,
+        }, null, 2);
+      }
+      const res = await runAutoUpdateCheck({
+        currentVersion: PLUGIN_VERSION,
+        config,
+        force: true,
+        apply: action === 'apply',
+        log,
+      });
+      return JSON.stringify(res, null, 2);
+    },
+  },
   rpc_doctor: {
     description: 'Diagnose Discord IPC pipes, config validity, bundled animations, leader election, and legacy standalone exe hook conflicts.',
     handler() {
@@ -1115,6 +1149,10 @@ function bootEngine() {
   trackTimer(setInterval(refreshLiveSessions, 30_000));
   trackTimer(setInterval(() => runBackgroundScan({ force: false }), Math.max(60_000, (config.rescanIntervalSec || 300) * 1000)));
   trackTimer(setInterval(runUsagePoll, Math.max(5 * 60_000, (config.usage?.pollIntervalMin || 10) * 60_000)));
+  // Silent smart auto-update check (25s after boot, then every checkIntervalHours)
+  const checkUpdate = () => runAutoUpdateCheck({ currentVersion: PLUGIN_VERSION, config, log }).catch(() => {});
+  setTimeout(checkUpdate, 25_000).unref?.();
+  trackTimer(setInterval(checkUpdate, Math.max(1, Number(config.update?.checkIntervalHours) || 6) * 3_600_000));
   setTimeout(() => runBackgroundScan({ force: false }), 1500).unref?.();
   setTimeout(runUsagePoll, 10_000).unref?.();
 }
